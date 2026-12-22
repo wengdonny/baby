@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-  <title>寶寶成長檔案 - 雲林縣海線居家托育服務中心（手機自適應＋黑白列印版）</title>
+  <title>寶寶成長檔案 - 雲林縣海線居家托育服務中心</title>
   <style>
     :root {
       --bg: #e0e0e0;
@@ -24,7 +24,6 @@
     }
     input, select, textarea, button { max-width: 100%; font-family: inherit; }
 
-    /* 頂部控制面板 */
     .control-panel {
       max-width: 210mm;
       margin: 0 auto 14px auto;
@@ -89,7 +88,6 @@
     .btn-primary { background: #000000; color: #ffffff; border-color: #ffffff; }
     .btn-insert { background: #ffd166; color: #000000; border: none; }
 
-    /* A4 紙張容器 */
     .a4-page {
       width: 210mm;
       min-height: 297mm;
@@ -119,8 +117,6 @@
       margin: 4px 0 14px 0;
       color: #000000;
     }
-
-    /* 第 1 頁：幼兒基本資料 */
     .basic-info-block {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -149,7 +145,6 @@
       border: 2px solid #000000;
     }
 
-    /* 第 2~3 頁：寶寶成長寫真 */
     .scrapbook-row {
       display: grid;
       grid-template-columns: 48% 49%;
@@ -183,7 +178,6 @@
       border-radius: 0;
     }
 
-    /* 照片拖曳縮放框 */
     .photo-viewport {
       width: 100%;
       background-color: #fafafa;
@@ -226,7 +220,7 @@
       padding: 0 4px;
     }
     .zoom-group { display: flex; align-items: center; gap: 5px; flex: 1; }
-    .zoom-group input[type="range"] { flex: 1; accent-color: #000; }
+    .zoom-group input { flex: 1; accent-color: #000; }
     .btn-mini {
       background: #fff;
       border: 1px solid #000;
@@ -238,7 +232,6 @@
       font-weight: bold;
     }
 
-    /* 第 4 頁紀錄表 */
     h2.section-bar {
       background: var(--tint);
       border-left: 5px solid #000;
@@ -272,9 +265,7 @@
       text-align: left;
     }
     table.record-table th { background: var(--tint); width: 18%; white-space: nowrap; }
-    table.record-table input[type="text"],
-    table.record-table input[type="date"],
-    table.record-table input[type="number"] {
+    table.record-table input {
       border: none;
       border-bottom: 1px solid #000;
       padding: 2px 4px;
@@ -288,7 +279,6 @@
       resize: vertical;
     }
 
-    /* 8 款黑白版面框架 */
     body.bw-inksave .section-bar, body.bw-inksave table th { background: #fff !important; }
     body.bw-double .a4-page { outline: 4px double #000; outline-offset: -8mm; }
     body.bw-double .photo-viewport { border: 4px double #000; }
@@ -300,39 +290,50 @@
     body.bw-editorial .page-main-title { border-top: 2px solid #000; border-bottom: 2px solid #000; padding: 4px 0; }
     body.bw-editorial .section-bar { background: #000; color: #fff; }
 
-    /* 📱 手機與平板螢幕專屬自適應排版（解決手機跑版） */
     @media screen and (max-width: 820px) {
       body { padding: 8px; }
       .control-panel { padding: 10px; }
       .btn-group { width: 100%; }
       .btn-group .btn { flex: 1; justify-content: center; }
-      .tool-line select.ui-select,
-      .tool-line input.ui-input,
-      .phrase-select { width: 100% !important; min-width: 0 !important; flex: none; }
+      .tool-line select.ui-select, .tool-line input.ui-input, .phrase-select { width: 100% !important; min-width: 0 !important; flex: none; }
       .tool-line .btn { flex: 1; justify-content: center; }
-
-      .a4-page {
-        width: 100%;
-        min-height: auto;
-        padding: 14px 12px;
-        margin-bottom: 14px;
-        border-radius: 6px;
-      }
+      .a4-page { width: 100%; min-height: auto; padding: 14px 12px; margin-bottom: 14px; border-radius: 6px; }
       .page-main-title { font-size: 1.35rem; letter-spacing: 3px; }
       .basic-info-block { grid-template-columns: 1fr; gap: 10px; margin: 0 0 14px 0; font-size: 1rem; }
       .basic-field.half-row { max-width: 100%; }
       .hero-photo-wrapper .photo-viewport { height: 280px; border-radius: 20px; }
-
       .scrapbook-row { grid-template-columns: 1fr; gap: 10px; margin-bottom: 22px; }
       .scrapbook-photo-col .photo-viewport { height: 240px; border-radius: 18px; }
       .scrapbook-lines-col { padding: 0; }
       .ruled-line-input { height: 34px; font-size: 0.95rem; }
-
       .caregiver-grid { grid-template-columns: 1fr; }
----
+      table.record-table, table.record-table tbody, table.record-table tr, table.record-table th, table.record-table td {
+        display: block;
+        width: 100% !important;
+      }
+      table.record-table tr { margin-bottom: 10px; border: 1.5px solid #000; }
+      table.record-table th { border: none; border-bottom: 1px solid #000; }
+      table.record-table td { border: none; }
+      #noteTeeth { width: 100% !important; margin-top: 4px; }
+    }
 
-### 第 2 段（第 1～4 頁網頁畫面與工具列 HTML）
-```html
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      body { background: #ffffff !important; padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .control-panel, .photo-tools { display: none !important; }
+      .a4-page {
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .a4-page:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
 <body class="bw-original">
 
   <div class="control-panel">
@@ -522,7 +523,8 @@
         </td>
       </tr>
     </table>
-  </section>  <script>
+  </section>
+  <script>
     const PHRASE_TEMPLATES = {
       "一、寫真照片旁白（生活剪影／可愛瞬間）": {
         intros: [
@@ -633,7 +635,7 @@
     const PHRASE_DB = {};
     Object.keys(PHRASE_TEMPLATES).forEach(cat => {
       const t = PHRASE_TEMPLATES[cat];
-      const list = [];
+      const list = new Array();
       t.intros.forEach(i => {
         t.actions.forEach(a => {
           t.endings.forEach(e => {
@@ -663,7 +665,7 @@
     function filterPhrases() {
       const cat = catSelect.value;
       const kw = searchInput.value.trim();
-      const list = PHRASE_DB[cat] || [];
+      const list = PHRASE_DB[cat] || new Array();
       itemSelect.innerHTML = "";
       const filtered = kw ? list.filter(s => s.includes(kw)) : list;
       if (filtered.length === 0) {
@@ -699,9 +701,9 @@
       if (!text) return;
       const target = document.getElementById("targetFieldSelect").value;
       if (target.startsWith("scrap_")) {
-        const rowNum = target.split("_")[1];
+        const rowNum = target.split("_").at(1);
         const charsPerLine = 17;
-        const chunks = [];
+        const chunks = new Array();
         for (let i = 0; i < text.length; i += charsPerLine) {
           chunks.push(text.slice(i, i + charsPerLine));
         }
@@ -760,7 +762,7 @@
     }
 
     function loadPhotoFile(event, id) {
-      const file = event.target.files[0];
+      const file = event.target.files.item(0);
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(e) {
@@ -848,14 +850,11 @@
       for (let lineNum = 1; lineNum <= 10; lineNum++) {
         linesHtml += `<input type="text" id="scrap_${idx}_line_${lineNum}" class="ruled-line-input save-field">`;
       }
-      rowContainer.innerHTML = `
-        <div class="scrapbook-photo-col">${buildPhotoWidget(photoId, "幼兒照片")}</div>
-        <div class="scrapbook-lines-col">${linesHtml}</div>
-      `;
+      rowContainer.innerHTML = `<div class="scrapbook-photo-col">${buildPhotoWidget(photoId, "幼兒照片")}</div> <div class="scrapbook-lines-col">${linesHtml}</div>`;
       bindDragAndWheel(photoId);
     }
 
-    const STORAGE_KEY = "yunlin_baby_homecare_rwd_v1";
+    const STORAGE_KEY = "yunlin_baby_homecare_rwd_v3";
 
     function saveFormData() {
       const payload = {
