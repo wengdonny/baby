@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>寶寶成長檔案 - 雲林縣海線居家托育服務中心（居家托育人員黑白列印版）</title>
+  <style>
+    :root {
+      --bg: #e0e0e0;
+      --paper: #ffffff;
+      --ink: #000000;
+      --line: #000000;
+      --tint: #f4f4f4;
+      --font: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 16px;
+    }
+    .control-panel {
+      max-width: 210mm;
+      margin: 0 auto 16px auto;
+      background: #1c1c1c;
+      color: #ffffff;
+      padding: 14px 18px;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+    }
+    .panel-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .panel-row:last-child { margin-bottom: 0; }
+    .panel-title { font-size: 1.02rem; font-weight: bold; }
+    .tool-box {
+      background: rgba(255,255,255,0.09);
+      padding: 10px 12px;
+      border-radius: 6px;
+      width: 100%;
+      margin-bottom: 8px;
+    }
+    .tool-box:last-child { margin-bottom: 0; }
+    .tool-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .tool-line:last-child { margin-bottom: 0; }
+    .tool-line label { font-weight: bold; font-size: 0.88rem; color: #ffd166; white-space: nowrap; }
+    select.ui-select, input.ui-input {
+      padding: 5px 9px;
+      border-radius: 4px;
+      border: 1px solid #888;
+      font-size: 0.88rem;
+      font-family: inherit;
+      background: #fff;
+      color: #000;
+    }
+    select.ui-select { max-width: 100%; cursor: pointer; }
+    .phrase-select { flex: 1; min-width: 260px; }
+    .btn {
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #000;
+      padding: 5px 11px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #e8e8e8; }
+    .btn-primary { background: #000000; color: #ffffff; border-color: #ffffff; }
+    .btn-primary:hover { background: #333333; }
+    .btn-insert { background: #ffd166; color: #000000; border: none; }
+    .btn-insert:hover { background: #ffca42; }
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 20px auto;
+      background: var(--paper);
+      padding: 14mm 16mm;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      border: 1px solid #bbbbbb;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .doc-running-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: #444444;
+      border-bottom: 1px solid #cccccc;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+    .page-main-title {
+      text-align: center;
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: 6px;
+      margin: 4px 0 16px 0;
+      color: #000000;
+    }
+    .basic-info-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 28px;
+      margin: 6px 8px 20px 8px;
+      font-size: 1.15rem;
+    }
+    .basic-field { display: flex; align-items: center; gap: 8px; }
+    .basic-field.full-row { grid-column: 1 / -1; }
+    .basic-field label { font-weight: bold; white-space: nowrap; letter-spacing: 1px; }
+    .basic-field input, .basic-field select {
+      flex: 1;
+      border: none;
+      border-bottom: 1.5px solid #000000;
+      padding: 4px 6px;
+      font-size: 1.08rem;
+      font-family: inherit;
+      background: transparent;
+      color: #000;
+      min-width: 100px;
+    }
+    .hero-photo-wrapper { flex: 1; display: flex; flex-direction: column; margin-top: 4px; }
+    .hero-photo-wrapper .photo-viewport {
+      height: 168mm;
+      border-radius: 36px;
+      border: 2px solid #000000;
+    }
+    .scrapbook-row {
+      display: grid;
+      grid-template-columns: 48% 49%;
+      justify-content: space-between;
+      align-items: stretch;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+    .scrapbook-row:last-child { margin-bottom: 0; }
+    .scrapbook-photo-col { display: flex; flex-direction: column; }
+    .scrapbook-photo-col .photo-viewport {
+      height: 104mm;
+      border-radius: 28px;
+      border: 2px solid #000000;
+    }
+    .scrapbook-lines-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 4px 0 24px 6px;
+    }
+    .ruled-line-input {
+      width: 100%;
+      border: none;
+      border-bottom: 1.5px solid #000000;
+      height: 9.2mm;
+      font-size: 0.96rem;
+      font-family: inherit;
+      padding: 2px 4px;
+      background: transparent;
+      color: #000000;
+    }
+    .photo-viewport {
+      width: 100%;
+      background-color: #fafafa;
+      overflow: hidden;
+      position: relative;
+      user-select: none;
+      touch-action: none;
+    }
+    .photo-viewport.has-image { cursor: grab; background-color: #ffffff; }
+    .photo-viewport.has-image:active { cursor: grabbing; }
+    .photo-viewport img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: center center;
+      max-width: none;
+      max-height: none;
+      pointer-events: none;
+      display: none;
+    }
+    .photo-empty-hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #666666;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-align: center;
+      padding: 12px;
+    }
+    .photo-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      padding: 0 6px;
+    }
+    .zoom-group { display: flex; align-items: center; gap: 5px; flex: 1; }
+    .zoom-group input[type="range"] { flex: 1; accent-color: #000; cursor: pointer; }
+    .btn-mini {
+      background: #fff;
+      border: 1px solid #000;
+      color: #000;
+      padding: 2px 7px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: bold;
+    }
+    .btn-mini:hover { background: #eee; }
+    h2.section-bar {
+      background: var(--tint);
+      border-left: 5px solid #000;
+      border-top: 1px solid #000;
+      border-right: 1px solid #000;
+      border-bottom: 1px solid #000;
+      padding: 5px 12px;
+      font-size: 1.08rem;
+      margin: 12px 0 10px 0;
+      font-weight: bold;
+    }
+    .caregiver-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+      margin-bottom: 12px;
+      font-size: 0.94rem;
+    }
+    .caregiver-grid .full { grid-column: 1 / -1; }
+    .caregiver-grid input, .caregiver-grid textarea {
+      width: 100%;
+      border: 1px solid #000;
+      padding: 4px 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    table.record-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    table.record-table th, table.record-table td {
+      border: 1.5px solid #000;
+      padding: 7px 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+    table.record-table th { background: var(--tint); width: 18%; white-space: nowrap; }
+    table.record-table input[type="text"],
+    table.record-table input[type="date"],
+    table.record-table input[type="number"] {
+      border: none;
+      border-bottom: 1px solid #000;
+      padding: 2px 4px;
+      font-family: inherit;
+    }
+    table.record-table textarea {
+      width: 100%;
+      border: 1px solid #888;
+      padding: 4px 6px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      resize: vertical;
+    }
+    body.bw-original .a4-page { border: 1px solid #bbb; }
+    body.bw-inksave .section-bar, body.bw-inksave table th { background: #fff !important; }
+    body.bw-double .a4-page { outline: 4px double #000; outline-offset: -8mm; }
+    body.bw-double .photo-viewport { border: 4px double #000; }
+    body.bw-dashed .photo-viewport { border: 2.5px dashed #000; }
+    body.bw-dashed .ruled-line-input { border-bottom-style: dashed; }
+    body.bw-polaroid .photo-viewport { border-radius: 4px; border: 2px solid #000; box-shadow: 4px 4px 0 #000; }
+    body.bw-square .photo-viewport { border-radius: 0px; border: 2px solid #000; }
+    body.bw-notebook .a4-page { background-image: linear-gradient(transparent 96%, #e5e5e5 97%); background-size: 100% 28px; }
+    body.bw-editorial .page-main-title { border-top: 2px solid #000; border-bottom: 2px solid #000; padding: 4px 0; }
+    body.bw-editorial .section-bar { background: #000; color: #fff; }
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      body { background: #ffffff !important; padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .control-panel, .photo-tools { display: none !important; }
+      .a4-page {
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .a4-page:last-child { page-break-after: auto; break-after: auto; }
+      input:focus, textarea:focus, select:focus { outline: none; }
+    }
+    @media (max-width: 820px) {
+      .a4-page { width: 100%; min-height: auto; padding: 16px; }
+      .scrapbook-row { grid-template-columns: 1fr; gap: 12px; }
+      .hero-photo-wrapper .photo-viewport { height: 320px; }
+      .scrapbook-photo-col .photo-viewport { height: 260px; }
+    }
+  </style>
+</head>
+<body class="bw-original">
+
+  <div class="control-panel">
+    <div class="panel-row">
+      <div class="panel-title">🖨️ 寶寶成長檔案（居家托育人員純黑白列印・內建 <span id="totalPhraseCount">1640</span> 句評語庫）</div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px;">
+        <button type="button" class="btn" onclick="saveFormData()">💾 儲存紀錄</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ 直接黑白列印 / 存PDF</button>
+        <button type="button" class="btn" onclick="clearFormData()">🗑️ 清空重填</button>
+      </div>
+    </div>
+
+    <div class="tool-box">
+      <div class="tool-line">
+        <label for="bwLayoutSelect">📐 黑白版面框架：</label>
+        <select id="bwLayoutSelect" class="ui-select" onchange="changeBwLayout()">
+          <option value="bw-original">1. 原版大圓角寫真風（預設）</option>
+          <option value="bw-inksave">2. 極簡純白省墨風（無灰底、最省碳粉）</option>
+          <option value="bw-double">3. 典雅雙線證書框風</option>
+          <option value="bw-dashed">4. 可愛虛線手帳風</option>
+          <option value="bw-polaroid">5. 拍立得立體相框風</option>
+          <option value="bw-square">6. 俐落直角公文框風</option>
+          <option value="bw-notebook">7. 成長筆記本橫線風</option>
+          <option value="bw-editorial">8. 報刊專題黑底標題風</option>
+        </select>
+        <span style="font-size:0.8rem; color:#ccc;">💡 照片框可按住拖曳位置，用滾輪或拉桿等比例縮放。</span>
+      </div>
+    </div>
+
+    <div class="tool-box">
+      <div class="tool-line">
+        <label>✨ 評語分類：</label>
+        <select id="phraseCatSelect" class="ui-select" onchange="filterPhrases()"></select>
+        <input type="text" id="phraseSearchInput" class="ui-input" placeholder="輸入關鍵字篩選（如：微笑、爬行、積木）..." oninput="filterPhrases()" style="width:220px;">
+        <button type="button" class="btn" onclick="pickRandomPhrase()">🎲 隨機挑一句</button>
+      </div>
+      <div class="tool-line">
+        <label>📝 選擇句子：</label>
+        <select id="phraseItemSelect" class="ui-select phrase-select"></select>
+      </div>
+      <div class="tool-line">
+        <label>🎯 填入位置：</label>
+        <select id="targetFieldSelect" class="ui-select">
+          <option value="scrap_1">第 2 頁－寫真 1 右側橫線（自動斷行）</option>
+          <option value="scrap_2">第 2 頁－寫真 2 右側橫線（自動斷行）</option>
+          <option value="scrap_3">第 3 頁－寫真 3 右側橫線（自動斷行）</option>
+          <option value="scrap_4">第 3 頁－寫真 4 右側橫線（自動斷行）</option>
+          <option value="cgWordsTop">第 4 頁－托育人員對寶寶說的話（上方）</option>
+          <option value="dev1">第 4 頁－發展領域：1. 身體動作</option>
+          <option value="dev2">第 4 頁－發展領域：2. 情緒社會</option>
+          <option value="dev3">第 4 頁－發展領域：3. 語言表達</option>
+          <option value="dev4">第 4 頁－發展領域：4. 認知探索</option>
+          <option value="dev5">第 4 頁－發展領域：5. 其他紀錄</option>
+          <option value="cgWordsBottom">第 4 頁－三、托育人員對寶寶說的話（下方）</option>
+        </select>
+        <button type="button" class="btn btn-insert" onclick="insertSelectedPhrase()">⬇️ 一鍵填入欄位</button>
+        <button type="button" class="btn" onclick="copySelectedPhrase()">📋 複製這句</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="a4-page">
+    <div class="doc-running-header">
+      <span>雲林縣海線居家托育服務中心</span>
+      <span>寶寶成長檔案</span>
+    </div>
+    <h1 class="page-main-title">幼兒基本資料</h1>
+
+    <div class="basic-info-block">
+      <div class="basic-field">
+        <label for="babyName">寶寶姓名：</label>
+        <input type="text" id="babyName" class="save-field">
+      </div>
+      <div class="basic-field">
+        <label for="babyNickname">乳名：</label>
+        <input type="text" id="babyNickname" class="save-field">
+      </div>
+      <div class="basic-field">
+        <label for="babyBirth">寶寶生日：</label>
+        <input type="date" id="babyBirth" class="save-field">
+      </div>
+      <div class="basic-field">
+        <label for="babyGender">性別：</label>
+        <select id="babyGender" class="save-field">
+          <option value=""></option>
+          <option value="男">男</option>
+          <option value="女">女</option>
+        </select>
+      </div>
+      <div class="basic-field full-row" style="max-width: 50%;">
+        <label for="babyOrder">寶寶排行：</label>
+        <input type="text" id="babyOrder" class="save-field">
+      </div>
+      <div class="basic-field full-row" style="max-width: 55%; margin-top: 6px;">
+        <label for="careStartDate">收托日期：</label>
+        <input type="date" id="careStartDate" class="save-field">
+      </div>
+    </div>
+
+    <div class="hero-photo-wrapper" id="slot_hero_photo"></div>
+  </section>
+
+  <section class="a4-page">
+    <div class="doc-running-header">
+      <span>雲林縣海線居家托育服務中心</span>
+      <span>寶寶成長檔案</span>
+    </div>
+    <h1 class="page-main-title">寶寶成長寫真</h1>
+    <div class="scrapbook-row" id="scrapbook_row_1"></div>
+    <div class="scrapbook-row" id="scrapbook_row_2"></div>
+  </section>
+
+  <section class="a4-page">
+    <div class="doc-running-header">
+      <span>雲林縣海線居家托育服務中心</span>
+      <span>寶寶成長檔案</span>
+    </div>
+    <h1 class="page-main-title">寶寶成長寫真</h1>
+    <div class="scrapbook-row" id="scrapbook_row_3"></div>
+    <div class="scrapbook-row" id="scrapbook_row_4"></div>
+  </section>
+
+  <section class="a4-page">
+    <div class="doc-running-header">
+      <span>雲林縣海線居家托育服務中心</span>
+      <span>寶寶成長檔案</span>
+    </div>
+
+    <h2 class="section-bar">托育人員與收托資訊</h2>
+    <div class="caregiver-grid">
+      <div>
+        <strong>托育人員姓名：</strong>
+        <input type="text" id="cgName" class="save-field">
+      </div>
+      <div>
+        <strong>聯絡電話：</strong>
+        <input type="text" id="cgPhone" class="save-field">
+      </div>
+      <div class="full">
+        <strong>托育住址：</strong>
+        <input type="text" id="cgAddress" class="save-field">
+      </div>
+      <div class="full">
+        <strong>托育人員對寶寶說的話：</strong>
+        <textarea id="cgWordsTop" class="save-field" rows="2"></textarea>
+      </div>
+    </div>
+
+    <h2 class="section-bar">寶寶成長與發展紀錄</h2>
+    <table class="record-table">
+      <tr>
+        <th>寶寶年齡</th>
+        <td><input type="text" id="recAge" class="save-field" style="width:100%;"></td>
+        <th>紀錄日期</th>
+        <td><input type="date" id="recDate" class="save-field" style="width:100%;"></td>
+      </tr>
+      <tr>
+        <th>一、生長狀況</th>
+        <td colspan="3">
+          <div style="margin-bottom:6px;">
+            1. 身高：<input type="number" step="0.1" id="valHeight" class="save-field" style="width:75px;"> 公分、
+            體重：<input type="number" step="0.1" id="valWeight" class="save-field" style="width:75px;"> 公斤。
+          </div>
+          <div style="margin-bottom:6px;">
+            2. 牙齒生長：<input type="number" id="valTeeth" class="save-field" style="width:60px;"> 顆，
+            說明：<input type="text" id="noteTeeth" class="save-field" style="width:62%;">
+          </div>
+          <div>
+            <strong>3. 特殊情況說明：</strong>
+            <textarea id="noteSpecial" class="save-field" rows="2"></textarea>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <th>二、發展領域</th>
+        <td colspan="3">
+          <div style="margin-bottom:5px;"><strong>1. 身體動作：</strong><textarea id="dev1" class="save-field" rows="2"></textarea></div>
+          <div style="margin-bottom:5px;"><strong>2. 情緒社會：</strong><textarea id="dev2" class="save-field" rows="2"></textarea></div>
+          <div style="margin-bottom:5px;"><strong>3. 語言表達：</strong><textarea id="dev3" class="save-field" rows="2"></textarea></div>
+          <div style="margin-bottom:5px;"><strong>4. 認知探索：</strong><textarea id="dev4" class="save-field" rows="2"></textarea></div>
+          <div><strong>5. 其他紀錄：</strong><textarea id="dev5" class="save-field" rows="2"></textarea></div>
+        </td>
+      </tr>
+      <tr>
+        <th>三、托育人員對寶寶說的話</th>
+        <td colspan="3">
+          <textarea id="cgWordsBottom" class="save-field" rows="3"></textarea>
+        </td>
+      </tr>
+    </table>
+  </section>
+  <script>
+    const PHRASE_TEMPLATES = {
+      "一、寫真照片旁白（生活剪影／可愛瞬間）": {
+        intros: [
+          "今天在保母家裡，", "陽光灑進遊戲區的午後，", "剛睡醒伸完懶腰後，", "在軟墊上練習活動時，",
+          "玩著最喜歡的玩具時，", "聽著輕快兒歌律動時，", "準備享用點心時刻，", "跟托育人員互動遊戲時，",
+          "好奇探索新教具的時候，", "在安全遊戲區自在玩耍時，", "擦香香換好乾淨衣服後，", "看著繪本圖案指指點點時，"
+        ],
+        actions: [
+          "寶寶露出了超級療癒的燦爛笑容，", "專注的小眼神彷彿在研究什麼大秘密，",
+          "開心地手舞足蹈、發出咯咯笑聲，", "認真的小臉蛋讓人忍不住想多拍幾張，",
+          "主動伸出小手想跟大家一起分享快樂，", "充滿活力的模樣把整個家都點亮了，",
+          "安靜又乖巧地享受屬於自己的探索時光，", "一舉一動都充滿了純真與好奇心，",
+          "每一個小表情都融化了托育人員的心，", "展現出滿滿的安全感與自信神情，"
+        ],
+        endings: [
+          "真是可愛極了！", "每天看你長大一點點都覺得好幸福。", "把這份純真的笑容好好收藏起來。",
+          "是最棒的小小探險家！", "健康平安快樂就是最大的福氣。", "每一天都帶來不一樣的驚喜。",
+          "這張照片記錄了最珍貴的成長足跡。", "笑起來眼睛彎彎的像月亮一樣甜。"
+        ]
+      },
+      "二、身體動作（粗動作／精細動作發展）": {
+        intros: [
+          "最近這段時間，寶寶的", "在日常活動練習中，", "經過這幾週的肢體探索，", "每天在遊戲墊上練習後，",
+          "在托育人員的陪伴引導下，", "隨著肌肉力量越來越穩定，", "在操作積木與教具時，", "於戶外散步與遊戲時間，"
+        ],
+        actions: [
+          "抬頭與翻身動作變得相當流暢自如，", "坐姿越來越穩固，雙手能同時抓握玩具，",
+          "爬行速度變快許多，會主動朝目標前進，", "扶著家具或圍欄站立與移步的平衡感明顯進步，",
+          "已經能穩穩地邁出步伐，越來越喜歡走動，", "手指抓握小物品與積木的精細動作更靈巧，",
+          "能用拇指與食指精準捏起小點心放進口中，", "學會雙手互敲積木、拍手以及揮手拜拜，",
+          "翻閱厚紙板繪本與堆疊積木的穩定度大幅提升，", "丟球、踢球與蹲下撿東西的協調性越來越好，"
+        ],
+        endings: [
+          "肢體發展非常穩健且充滿活力！", "每次達成新動作都會開心地拍手鼓勵自己。",
+          "動作協調性一天比一天更加成熟。", "會繼續在安全居家環境下陪伴寶寶多多練習。",
+          "身體活動量充足，食慾與睡眠也跟著變好。"
+        ]
+      },
+      "三、情緒社會（人際互動／依附與情緒表現）": {
+        intros: [
+          "在日常相處與互動中，", "面對托育人員與其他小朋友時，", "在溫馨有安全感的居家環境裡，",
+          "當遇到新奇事物或小挫折時，", "在每日的作息與遊戲時間裡，", "隨著對保母家越來越熟悉，"
+        ],
+        actions: [
+          "情緒穩定且愛笑，很容易被逗得哈哈大笑，", "會主動張開雙手討抱抱，表達滿滿的依賴與信任，",
+          "看到熟悉的照顧者會露出甜甜的笑容並主動靠近，", "開始會注意其他小朋友的舉動並好奇觀察，",
+          "懂得用表情與聲音表達開心、生氣或需要安撫，", "在玩躲貓貓與互動遊戲時反應非常熱烈，",
+          "漸漸學會輪流與等待，能和同伴和平共處，", "分離焦慮減緩許多，能安心投入遊戲活動，"
+        ],
+        endings: [
+          "是個溫柔又貼心的小寶貝！", "情感表達越來越豐富且自然。",
+          "與照顧者之間建立了非常緊密的信任感。", "每天都帶著好心情迎接新的一天。",
+          "開朗愛笑的個性非常討人喜歡。"
+        ]
+      },
+      "四、語言表達（發聲／詞彙與溝通理解）": {
+        intros: [
+          "在跟大人對話與互動時，", "每天聽故事與唱兒歌的時候，", "在表達自己的需求與想法時，",
+          "最近寶寶的語言發展很豐富，", "聽到托育人員呼喚名字時，", "在遊戲與點心時間裡，"
+        ],
+        actions: [
+          "會發出許多牙牙學語的聲音，像是在跟大人聊天，", "能正確轉向聲源，對熟悉的名字有明顯反應，",
+          "開始會模仿大人的聲調與簡單的疊字發音，", "能聽懂「拍拍手」、「拜拜」、「拿過來」等指令，",
+          "會用手指指出想要的物品並搭配聲音表達需求，", "已經能有意義地叫出「爸爸」、「媽媽」等稱謂，",
+          "詞彙量明顯增加，會試著說出兩個字的詞語，", "會用點頭或搖頭清楚表示「要」或「不要」，"
+        ],
+        endings: [
+          "溝通互動越來越有默契！", "每天都像小小播音員一樣嘰嘰喳喳好熱鬧。",
+          "理解能力進步神速，讓人驚喜連連。", "也會持續多跟寶寶說話與共讀繪本。",
+          "表達越來越清楚，也減少了許多著急哭鬧。"
+        ]
+      },
+      "五、認知探索（專注力／好奇心與生活習慣）": {
+        intros: [
+          "在探索教具與居家環境時，", "面對沒看過的新玩具或繪本，", "在日常作息與生活自理方面，",
+          "觀察寶寶玩耍的過程中發現，", "在感官刺激與操作遊戲裡，", "最近寶寶的觀察力很敏銳，"
+        ],
+        actions: [
+          "會仔細觀察玩具的構造，試著按壓、搖晃或敲打，", "懂得尋找被毛巾蓋住或掉在地上的物品，",
+          "能把小積木放進容器再倒出來，樂此不疲，", "對繪本裡的動物與日常物品圖案充滿濃厚興趣，",
+          "在喝水與吃副食品時配合度高，作息相當規律，", "開始嘗試自己拿湯匙進食與雙手捧杯喝水，",
+          "能認出自己的水杯、毛巾與心愛的小被被，", "因果概念逐漸萌芽，知道按按鈕會有聲音或亮光，"
+        ],
+        endings: [
+          "專注力與好奇心都表現得非常棒！", "從遊戲中自然學習到了許多生活經驗。",
+          "喜歡動手嘗試的精神值得大大鼓勵。", "生活習慣建立得越來越好，非常自律。",
+          "小腦袋瓜每天都在快速吸收新知識。"
+        ]
+      },
+      "六、托育人員對寶寶說的話（溫馨祝福／期許）": {
+        intros: [
+          "親愛的小寶貝，", "可愛的寶貝，", "給最棒的小天使：",
+          "看著你一天天長大，想對你說：", "親愛的孩子，", "給我們的小太陽："
+        ],
+        actions: [
+          "謝謝你每天用最純真的笑容陪伴我們度過快樂時光，", "從剛來時的害羞到現在充滿自信，你的每一步成長都好棒，",
+          "願你永遠保有這份對世界的好奇心與勇敢探索的熱情，", "希望你在充滿愛與溫暖的居家環境裡，無憂無慮地快樂長大，",
+          "每一次看到你學會新本領時開心的模樣，都是最大的成就感，", "願你吃得好、睡得香，身體健康強壯、平安順心每一天，"
+        ],
+        endings: [
+          "我們永遠愛你、支持你喔！", "祝你健康快樂、幸福滿滿！",
+          "期待陪你一起迎接更多美好的成長里程碑！", "要繼續開開心心地探索這個美麗的世界喔！",
+          "願所有美好與幸運都常伴你左右！"
+        ]
+      }
+    };
+
+    const PHRASE_DB = {};
+    Object.keys(PHRASE_TEMPLATES).forEach(cat => {
+      const t = PHRASE_TEMPLATES[cat];
+      const list = [];
+      t.intros.forEach(i => {
+        t.actions.forEach(a => {
+          t.endings.forEach(e => {
+            list.push(i + a + e);
+          });
+        });
+      });
+      PHRASE_DB[cat] = list;
+    });
+    const catSelect = document.getElementById("phraseCatSelect");
+    const itemSelect = document.getElementById("phraseItemSelect");
+    const searchInput = document.getElementById("phraseSearchInput");
+
+    function initPhraseLibrary() {
+      let total = 0;
+      Object.keys(PHRASE_DB).forEach(cat => {
+        total += PHRASE_DB[cat].length;
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = `${cat} (${PHRASE_DB[cat].length}句)`;
+        catSelect.appendChild(opt);
+      });
+      document.getElementById("totalPhraseCount").textContent = total;
+      filterPhrases();
+    }
+
+    function filterPhrases() {
+      const cat = catSelect.value;
+      const kw = searchInput.value.trim();
+      const list = PHRASE_DB[cat] || [];
+      itemSelect.innerHTML = "";
+
+      const filtered = kw ? list.filter(s => s.includes(kw)) : list;
+      if (filtered.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "（找不到符合關鍵字的句子，請清除關鍵字）";
+        itemSelect.appendChild(opt);
+        return;
+      }
+
+      filtered.forEach((sentence, idx) => {
+        const opt = document.createElement("option");
+        opt.value = sentence;
+        opt.textContent = `${idx + 1}. ${sentence}`;
+        itemSelect.appendChild(opt);
+      });
+    }
+
+    function pickRandomPhrase() {
+      if (itemSelect.options.length === 0) return;
+      itemSelect.selectedIndex = Math.floor(Math.random() * itemSelect.options.length);
+    }
+
+    function copySelectedPhrase() {
+      const text = itemSelect.value;
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("📋 已複製句子：\n" + text);
+      });
+    }
+
+    function insertSelectedPhrase() {
+      const text = itemSelect.value;
+      if (!text) return;
+      const target = document.getElementById("targetFieldSelect").value;
+
+      if (target.startsWith("scrap_")) {
+        const rowNum = target.split("_")[1];
+        const charsPerLine = 17;
+        const chunks = [];
+        for (let i = 0; i < text.length; i += charsPerLine) {
+          chunks.push(text.slice(i, i + charsPerLine));
+        }
+        let startLine = 1;
+        for (let l = 1; l <= 10; l++) {
+          const inp = document.getElementById(`scrap_${rowNum}_line_${l}`);
+          if (inp && inp.value.trim() !== "") startLine = l + 1;
+        }
+        if (startLine > 10) startLine = 1;
+
+        chunks.forEach((chunk, idx) => {
+          const lineEl = document.getElementById(`scrap_${rowNum}_line_${startLine + idx}`);
+          if (lineEl) lineEl.value = chunk;
+        });
+      } else {
+        const area = document.getElementById(target);
+        if (area) {
+          area.value = area.value ? (area.value + "\n" + text) : text;
+        }
+      }
+    }
+
+    function changeBwLayout() {
+      document.body.className = document.getElementById("bwLayoutSelect").value;
+    }
+
+    const photoStates = {};
+
+    function buildPhotoWidget(id, labelText) {
+      photoStates[id] = { x: 0, y: 0, scale: 1, baseScale: 1, isDragging: false, startX: 0, startY: 0 };
+      return `
+        <div class="photo-viewport" id="vp_${id}">
+          <div class="photo-empty-hint" id="hint_${id}" onclick="document.getElementById('file_${id}').click()">
+            <span style="font-size:1.1rem; font-weight:bold; margin-bottom:4px;">${labelText}</span>
+            <span style="font-size:0.82rem;">點擊上傳照片（可按住拖曳位置、滾輪或拉桿等比例縮放）</span>
+          </div>
+          <img id="img_${id}" alt="${labelText}">
+        </div>
+        <div class="photo-tools">
+          <button type="button" class="btn-mini" onclick="document.getElementById('file_${id}').click()">選擇照片</button>
+          <div class="zoom-group">
+            <span>縮放：</span>
+            <input type="range" id="zoom_${id}" min="20" max="300" value="100" oninput="setPhotoZoom('${id}', this.value)">
+            <span id="zoomLabel_${id}" style="min-width:36px; text-align:right;">100%</span>
+          </div>
+          <button type="button" class="btn-mini" onclick="resetPhotoTransform('${id}')">置中</button>
+        </div>
+        <input type="file" id="file_${id}" accept="image/*" style="display:none;" onchange="loadPhotoFile(event, '${id}')">
+      `;
+    }
+
+    function updatePhotoTransform(id) {
+      const img = document.getElementById("img_" + id);
+      const st = photoStates[id];
+      const finalScale = st.baseScale * st.scale;
+      img.style.transform = `translate(calc(-50% + ${st.x}px), calc(-50% + ${st.y}px)) scale(${finalScale})`;
+    }
+
+    function loadPhotoFile(event, id) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById("img_" + id);
+        const vp = document.getElementById("vp_" + id);
+        const hint = document.getElementById("hint_" + id);
+
+        img.onload = function() {
+          const vpRect = vp.getBoundingClientRect();
+          const scaleX = vpRect.width / img.naturalWidth;
+          const scaleY = vpRect.height / img.naturalHeight;
+          photoStates[id].baseScale = Math.max(scaleX, scaleY);
+          photoStates[id].x = 0;
+          photoStates[id].y = 0;
+          photoStates[id].scale = 1;
+
+          document.getElementById("zoom_" + id).value = 100;
+          document.getElementById("zoomLabel_" + id).textContent = "100%";
+
+          img.style.display = "block";
+          hint.style.display = "none";
+          vp.classList.add("has-image");
+          updatePhotoTransform(id);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function setPhotoZoom(id, percentVal) {
+      const st = photoStates[id];
+      st.scale = parseFloat(percentVal) / 100;
+      document.getElementById("zoomLabel_" + id).textContent = Math.round(percentVal) + "%";
+      updatePhotoTransform(id);
+    }
+
+    function resetPhotoTransform(id) {
+      const st = photoStates[id];
+      st.x = 0;
+      st.y = 0;
+      st.scale = 1;
+      document.getElementById("zoom_" + id).value = 100;
+      document.getElementById("zoomLabel_" + id).textContent = "100%";
+      updatePhotoTransform(id);
+    }
+
+    function bindDragAndWheel(id) {
+      const vp = document.getElementById("vp_" + id);
+      const st = photoStates[id];
+
+      vp.addEventListener("pointerdown", (e) => {
+        if (!vp.classList.contains("has-image")) return;
+        st.isDragging = true;
+        st.startX = e.clientX - st.x;
+        st.startY = e.clientY - st.y;
+        vp.setPointerCapture(e.pointerId);
+      });
+
+      vp.addEventListener("pointermove", (e) => {
+        if (!st.isDragging) return;
+        st.x = e.clientX - st.startX;
+        st.y = e.clientY - st.startY;
+        updatePhotoTransform(id);
+      });
+
+      vp.addEventListener("pointerup", (e) => {
+        if (st.isDragging) {
+          st.isDragging = false;
+          vp.releasePointerCapture(e.pointerId);
+        }
+      });
+
+      vp.addEventListener("wheel", (e) => {
+        if (!vp.classList.contains("has-image")) return;
+        e.preventDefault();
+        const zoomInput = document.getElementById("zoom_" + id);
+        let currentPercent = parseFloat(zoomInput.value);
+        currentPercent += (e.deltaY < 0 ? 8 : -8);
+        currentPercent = Math.min(300, Math.max(20, currentPercent));
+        zoomInput.value = currentPercent;
+        setPhotoZoom(id, currentPercent);
+      }, { passive: false });
+    }
+
+    document.getElementById("slot_hero_photo").innerHTML = buildPhotoWidget("hero_photo", "幼兒照片");
+    bindDragAndWheel("hero_photo");
+
+    for (let idx = 1; idx <= 4; idx++) {
+      const rowContainer = document.getElementById("scrapbook_row_" + idx);
+      const photoId = "scrap_photo_" + idx;
+      let linesHtml = "";
+      for (let lineNum = 1; lineNum <= 10; lineNum++) {
+        linesHtml += `<input type="text" id="scrap_${idx}_line_${lineNum}" class="ruled-line-input save-field">`;
+      }
+      rowContainer.innerHTML = `
+        <div class="scrapbook-photo-col">${buildPhotoWidget(photoId, "幼兒照片")}</div>
+        <div class="scrapbook-lines-col">${linesHtml}</div>
+      `;
+      bindDragAndWheel(photoId);
+    }
+
+    const STORAGE_KEY = "yunlin_baby_homecare_bw_v1";
+
+    function saveFormData() {
+      const payload = {
+        layoutVal: document.getElementById("bwLayoutSelect").value,
+        fields: {}
+      };
+      document.querySelectorAll(".save-field").forEach(el => payload.fields[el.id] = el.value);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      alert("✅ 已儲存目前填寫的文字與黑白版面樣式！");
+    }
+
+    function loadFormData() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      try {
+        const payload = JSON.parse(raw);
+        if (payload.layoutVal) {
+          document.getElementById("bwLayoutSelect").value = payload.layoutVal;
+          changeBwLayout();
+        }
+        if (payload.fields) {
+          Object.keys(payload.fields).forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = payload.fields[id];
+          });
+        }
+      } catch (e) {}
+    }
+
+    function clearFormData() {
+      if (!confirm("確定要清空所有填寫的文字與照片嗎？")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      document.querySelectorAll(".save-field").forEach(el => el.value = "");
+      Object.keys(photoStates).forEach(id => {
+        const img = document.getElementById("img_" + id);
+        const vp = document.getElementById("vp_" + id);
+        const hint = document.getElementById("hint_" + id);
+        if (img) { img.src = ""; img.style.display = "none"; }
+        if (vp) vp.classList.remove("has-image");
+        if (hint) hint.style.display = "flex";
+        resetPhotoTransform(id);
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initPhraseLibrary();
+      loadFormData();
+    });
+  </script>
+</body>
+</html>
